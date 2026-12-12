@@ -1,4 +1,5 @@
 """Week 9 - NumPy for a genes x samples count matrix."""
+
 import numpy as np
 
 
@@ -13,6 +14,7 @@ def cpm(counts: np.ndarray) -> np.ndarray:
         raise ValueError("Sample total cannot be zero")
 
     return (counts_float / totals) * 1_000_000
+
 
 def log2p(x: np.ndarray, pseudocount: float = 1.0) -> np.ndarray:
     """log2(x + pseudocount); the pseudocount avoids log2(0)."""
