@@ -32,7 +32,19 @@ def zscore_rows(x: np.ndarray) -> np.ndarray:
 
     Uses the population standard deviation. Rows with zero variance become 0.0.
     """
-    raise NotImplementedError("TODO: implement zscore_rows")
+    x_float = np.asarray(x, dtype=float)
+
+    mean = x_float.mean(axis=1, keepdims=True)
+
+    std = x_float.std(axis=1, ddof=0, keepdims=True)
+
+    centered = x_float - mean
+    return np.divide(
+        centered,
+        std,
+        out=np.zeros_like(centered),
+        where=std > 0,
+    )
 
 
 def top_variable(x: np.ndarray, n: int) -> np.ndarray:
